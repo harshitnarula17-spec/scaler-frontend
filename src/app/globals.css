@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-scaler-bg: #0a0a0f;
+  --color-scaler-surface: #12121a;
+  --color-scaler-surface-elevated: #1a1a26;
+  --color-scaler-border: #2a2a3a;
+  --color-scaler-text: #f5f5f7;
+  --color-scaler-muted: #9ca3af;
+  --color-scaler-accent: #0066ff;
+  --color-scaler-accent-hover: #0052cc;
+  --color-scaler-orange: #ff6b35;
+  --color-scaler-green: #22c55e;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-scaler-bg text-scaler-text antialiased;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #fff 0%, #a5b4fc 50%, #0066ff 100%);
+  }
+
+  .section-container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .marquee-track {
+    animation: marquee 30s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
+}
